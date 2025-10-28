@@ -27,5 +27,9 @@ msbuild.log
 msbuild.err
 msbuild.wrn
 
+node_modules
+wwwroot
+package-lock.json
+
 # Visual Studio 2015
 .vs/

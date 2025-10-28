@@ -2,7 +2,11 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div id="home" class="home">
+    <hello-world></hello-world>
 </div>
+
+@section Scripts {
+    <link rel="stylesheet" vite-href="home.ts" asp-append-version="true" />
+    <script type="module" vite-src="home.ts" asp-append-version="true"></script>
+}
