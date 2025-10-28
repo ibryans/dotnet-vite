@@ -8,7 +8,7 @@ const count = ref(0)
   <div class="card">
     <button type="button" @click="count++">count is {{ count }}</button>
     <p>
-      Edite o  <code>components/HelloWorld.vue</code> para testar o Hot Reload
+      Edite o <code>components/HelloWorld.vue</code> para testar o Hot Reload
     </p>
   </div>
   <p class="read-the-docs">

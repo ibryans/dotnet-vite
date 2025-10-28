@@ -1,8 +1,16 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
+import { glob } from "glob";
+import { fileURLToPath } from 'url';
 
-// https://vite.dev/config/
+const entryPoints = Object.fromEntries(
+    glob.sync('src/scripts/**/*.ts').map(file => [
+        path.relative('src', file.slice(0, file.length - path.extname(file).length)),
+        fileURLToPath(new URL(file, import.meta.url))
+    ])
+);
+
 export default defineConfig({
   plugins: [vue()],
 
@@ -13,9 +21,7 @@ export default defineConfig({
     emptyOutDir: true,
     manifest: true,
     rollupOptions: {
-      input: {
-        home: path.resolve(__dirname, "src/scripts/home.ts"),
-      },
+      input: entryPoints
     }
   },
 

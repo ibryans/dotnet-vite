@@ -3,6 +3,6 @@ import HelloWorld from "../components/HelloWorld.vue";
 
 const app = createApp({
     components: { HelloWorld },
-});
+}); 
 
 app.mount("#home");
