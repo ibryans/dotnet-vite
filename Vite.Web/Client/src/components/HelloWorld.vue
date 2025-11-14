@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import { ref } from 'vue'
 
 const count = ref(0)
@@ -6,14 +6,11 @@ const count = ref(0)
 
 <template>
   <div class="card">
-    <button type="button" @click="count++">count is {{ count }}</button>
+    <button type="button" @click="count++">Contador: {{ count }}</button>
     <p>
-      Edite o <code>components/HelloWorld.vue</code> para testar o Hot Reload
+      Modifique o arquivo <code>components/HelloWorld.vue</code> para testar o Hot Reload
     </p>
   </div>
-  <p class="read-the-docs">
-    Teste
-  </p>
 </template>
 
 <style scoped>

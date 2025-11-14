@@ -5,10 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddViteServices(options =>
-{
-    // options.Server.AutoRun = true;
-});
+builder.Services.AddViteServices();
 
 var app = builder.Build();
 

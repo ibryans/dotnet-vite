@@ -3,8 +3,16 @@ import vue from '@vitejs/plugin-vue'
 import path from 'path'
 import { glob } from "glob";
 import { fileURLToPath } from 'url';
+import { createSvgIconsPlugin } from "vite-plugin-svg-icons";
 
-const entryPoints = Object.fromEntries(
+const styles = Object.fromEntries(
+  glob.sync('src/sass/**/*.scss').map(file => [
+    path.relative('src', file.slice(0, file.length - path.extname(file).length)),
+    fileURLToPath(new URL(file, import.meta.url))
+  ])
+);
+
+const scripts = Object.fromEntries(
     glob.sync('src/scripts/**/*.ts').map(file => [
         path.relative('src', file.slice(0, file.length - path.extname(file).length)),
         fileURLToPath(new URL(file, import.meta.url))
@@ -12,16 +20,25 @@ const entryPoints = Object.fromEntries(
 );
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [
+    vue(),
+    createSvgIconsPlugin({
+      iconDirs: [path.resolve(__dirname, "src/assets/icons")],
+      symbolId: "icon-[dir]-[name]"
+    })
+  ],
 
-  root: "src/scripts",
+  root: "src",
 
   build: {
     outDir: path.resolve(__dirname, "../wwwroot/client"),
     emptyOutDir: true,
     manifest: true,
     rollupOptions: {
-      input: entryPoints
+      input: {
+        ...styles,
+        ...scripts
+      }
     }
   },
 
@@ -35,7 +52,19 @@ export default defineConfig({
 
   resolve: {
     alias: {
-      'vue': 'vue/dist/vue.esm-bundler.js'
+      'vue': 'vue/dist/vue.esm-bundler.js',
     }
-  }
+  },
+
+  css: {
+     preprocessorOptions: {
+        scss: {
+          silenceDeprecations: [
+            'import',
+            'color-functions',
+            'global-builtin',
+          ],
+        },
+     },
+  },
 })

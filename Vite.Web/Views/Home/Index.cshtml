@@ -4,9 +4,15 @@
 
 <div id="home" class="home">
     <hello-world></hello-world>
+    <h1>
+        <svg-icon name="vue"></svg-icon>
+        Teste de icone
+    </h1>
 </div>
 
 @section Scripts {
-    <link rel="stylesheet" vite-href="home.ts" asp-append-version="true" />
-    <script type="module" vite-src="home.ts" asp-append-version="true"></script>
+    <environment include="Development">
+        <link rel="stylesheet" vite-href="scripts/home.ts" asp-append-version="true" />
+        <script type="module" vite-src="scripts/home.ts" asp-append-version="true"></script>
+    </environment>
 }
